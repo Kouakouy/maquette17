@@ -1,0 +1,524 @@
+/* Police personnalisée */
+@font-face {
+    font-family: 'DotGothic16';
+    src: url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+}
+
+/* Variables de couleurs */
+:root {
+    /* Mode clair */
+    --light-primary: #0050d9;
+    --light-secondary: #310381;
+    --light-background: #ffffff;
+    --light-surface: #f8f9fa;
+    --light-text: #e6e8eb;
+    --light-accent: #3182ce;
+    --light-glow: rgba(8, 100, 187, 0.5);
+    --light-primary-rgb: 0, 80, 217;
+    
+    /* Mode sombre */
+    --dark-primary: #e60073;
+    --dark-secondary: #ff1493;
+    --dark-background: #000000;
+    --dark-surface: #1a1a1a;
+    --dark-text: #ffffff;
+    --dark-accent: #ff1493;
+    --dark-glow: rgba(230, 0, 115, 0.5);
+}
+
+/* Base styles */
+body {
+    font-family: 'DotGothic16', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Effet de lueur */
+.glow-text {
+    transition: text-shadow 0.3s ease;
+}
+
+html.dark .glow-text {
+    --glow-color: var(--dark-primary);
+    text-shadow: 0 0 10px #fff,
+                 0 0 20px var(--dark-primary),
+                 0 0 30px var(--dark-primary),
+                 0 0 40px var(--dark-accent);
+}
+
+html:not(.dark) .glow-text {
+    --glow-color: var(--light-accent);
+    text-shadow: 0 0 10px var(--light-accent),
+                 0 0 20px var(--light-accent),
+                 0 0 30px var(--light-glow);
+    color: var(--light-primary);
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px currentColor,
+                     0 0 20px var(--glow-color),
+                     0 0 30px var(--glow-color);
+    }
+    to {
+        text-shadow: 0 0 15px currentColor,
+                     0 0 25px var(--glow-color),
+                     0 0 35px var(--glow-color),
+                     0 0 45px var(--glow-color);
+    }
+}
+
+/* Image brightness and contrast utilities */
+.brightness-40 {
+    filter: brightness(0.4);
+}
+
+.contrast-120 {
+    filter: contrast(1.2);
+}
+
+/* Gradient overlay */
+.bg-gradient-radial {
+    transition: background 0.3s ease;
+}
+
+html.dark .bg-gradient-radial {
+    background: radial-gradient(circle at center,
+        rgba(230, 0, 115, 0.1) 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+}
+
+html:not(.dark) .bg-gradient-radial {
+    background: radial-gradient(circle at center,
+        rgba(49, 130, 206, 0.1) 0%,
+        rgba(0, 0, 0, 0.2) 50%,
+        rgba(0, 0, 0, 0.3) 100%
+    );
+}
+
+/* Styles du slider */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.slider-track {
+    position: relative;
+    height: 4rem;
+    overflow: hidden;
+}
+
+.slider-name {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+/* Cards and sections */
+.song-card {
+    transition: all 0.3s ease-in-out;
+}
+
+html:not(.dark) .song-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(49, 130, 206, 0.2);
+}
+
+html:not(.dark) .song-card:hover {
+    background: #ffffff;
+    border-color: rgba(49, 130, 206, 0.4);
+    transform: translateY(-2px);
+}
+
+html:not(.dark) .song-card h3 {
+    color: var(--light-primary);
+    font-weight: 600;
+}
+
+html:not(.dark) .song-card p {
+    color: var(--light-secondary);
+}
+
+html.dark .song-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(230, 0, 115, 0.2);
+}
+
+html.dark .song-card:hover {
+    background: rgba(0, 0, 0, 0.7);
+    border-color: rgba(230, 0, 115, 0.4);
+}
+
+/* Sections backgrounds */
+html:not(.dark) section {
+    background: linear-gradient(to bottom, var(--light-surface), var(--light-background));
+}
+
+html:not(.dark) section:nth-child(even) {
+    background: linear-gradient(to bottom, var(--light-background), var(--light-surface));
+}
+
+/* Theme toggle button */
+#theme-toggle {
+    transition: all 0.3s ease-in-out;
+}
+
+html:not(.dark) #theme-toggle {
+    background: var(--light-surface);
+    color: var(--light-primary);
+    border: 1px solid rgba(49, 130, 206, 0.2);
+}
+
+html:not(.dark) #theme-toggle:hover {
+    background: var(--light-background);
+    color: var(--light-accent);
+}
+
+html.dark #theme-toggle {
+    background: var(--dark-surface);
+    color: var(--dark-primary);
+    border: 1px solid rgba(230, 0, 115, 0.2);
+}
+
+html.dark #theme-toggle:hover {
+    background: var(--dark-background);
+    color: var(--dark-secondary);
+    transform: rotate(45deg);
+}
+
+/* Effet d'éclair */
+.lightning-effect {
+    opacity: 0.4;
+    background: linear-gradient(to bottom,
+        transparent,
+        rgba(49, 130, 206, 0.2),
+        transparent
+    );
+}
+
+/* Cercles d'énergie */
+.energy-circles {
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.energy-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(230, 0, 115, 0.5);
+    will-change: transform, opacity;
+}
+
+/* Particules */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .slider-track {
+        height: 3rem;
+    }
+    
+    .slider-name {
+        font-size: 1.5rem;
+    }
+}
+
+/* Awards Carousel Styles */
+.awards-carousel {
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+}
+
+.award-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s ease-in-out;
+}
+
+.award-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.award-slide.prev {
+    transform: translateX(-100%);
+}
+
+.award-slide img {
+    height: 400px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .awards-carousel {
+        height: 600px;
+    }
+    
+    .award-slide img {
+        height: 300px;
+    }
+}
+
+/* Button hover effects */
+.prev-award, .next-award {
+    position: relative;
+    overflow: hidden;
+}
+
+.prev-award:hover, .next-award:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(230, 0, 115, 0.3);
+}
+
+.prev-award:active, .next-award:active {
+    transform: translateY(0);
+}
+
+/* Timeline section */
+html:not(.dark) .timeline-date {
+    background: var(--light-primary);
+    color: white;
+}
+
+html:not(.dark) .timeline-content {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(49, 130, 206, 0.2);
+}
+
+/* Animations et transitions */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Ajustements pour le texte en mode clair */
+html:not(.dark) h1 {
+    color: var(--light-background);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+html:not(.dark) h2 {
+    color: var(--light-primary);
+    font-weight: 600;
+}
+
+html:not(.dark) h3 {
+    color: var(--light-primary);
+}
+
+html:not(.dark) p {
+    color: var(--light-text);
+}
+
+/* Energy circles et effets visuels */
+html:not(.dark) .energy-circle {
+    border-color: rgba(49, 130, 206, 0.3);
+}
+
+/* Hero Section ajustements */
+html:not(.dark) .hero-section {
+    position: relative;
+}
+
+html:not(.dark) .hero-section img {
+    filter: brightness(0.7) contrast(1.1);
+}
+
+html.dark .hero-section img {
+    filter: brightness(0.4) contrast(1.2);
+}
+
+/* Overlay pour la hero section */
+html:not(.dark) .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.2)
+    );
+}
+
+html.dark .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.3)
+    );
+}
+
+/* Background gradient pour hero */
+html:not(.dark) .bg-gradient-radial {
+    background: radial-gradient(circle at center,
+        rgba(49, 130, 206, 0.1) 0%,
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0.6) 100%
+    );
+}
+
+html.dark .bg-gradient-radial {
+    background: radial-gradient(circle at center,
+        rgba(230, 0, 115, 0.3) 0%,
+        rgba(0, 0, 0, 0.7) 50%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+}
+
+/* Titre principal */
+.hero-section h1 {
+    text-shadow: none;
+}
+
+/* Awards carousel */
+html:not(.dark) .award-slide {
+    background: rgba(255, 255, 255, 0.95);
+    border: 5px solid rgba(49, 130, 206, 0.2);
+}
+
+html:not(.dark) .prev-award,
+html:not(.dark) .next-award {
+    background: var(--light-accent);
+    color: white;
+}
+
+html:not(.dark) .prev-award:hover,
+html:not(.dark) .next-award:hover {
+    background: var(--light-primary);
+}
+
+/* Loader styles */
+#loader {
+    background: linear-gradient(45deg, #000000, #1a1a1a);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-circle {
+    width: 100px;
+    height: 100px;
+    border: 4px solid var(--light-primary);
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite, pulse 2s ease-in-out infinite;
+}
+
+.loader-messages {
+    height: 60px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 600px;
+}
+
+.message-slide {
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.message-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(var(--light-primary-rgb), 0.4); }
+    70% { box-shadow: 0 0 0 20px rgba(var(--light-primary-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--light-primary-rgb), 0); }
+}
+
+/* Hero Slider */
+.hero-slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Mode clair */
+html:not(.dark) .slide-image img {
+    filter: brightness(0.8) contrast(1.1);
+}
+
+/* Mode sombre */
+html.dark .slide-image img {
+    filter: brightness(0.7) contrast(1.2);
+}
+
+html.dark .slide-image.active {
+    opacity: 1;
+}
+
+/* Overlay pour la hero section */
+html:not(.dark) .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.2)
+    );
+}
+
+html.dark .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.3)
+    );
+}

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Arafat - Légende du Coupé-Décalé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#ff1493',
+                            dark: '#e60073'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Loader -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black">
+        <div class="loader-circle"></div>
+        <div class="loader-messages mt-8 text-center">
+            <div class="message-slide absolute">
+                <span class="text-3xl md:text-5xl font-dotgothic glow-text">Le Roi du Coupé Décalé</span>
+            </div>
+            <div class="message-slide absolute">
+                <span class="text-3xl md:text-5xl font-dotgothic glow-text">La Chine ne t'oubliera jamais...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 p-2 rounded-full bg-gray-200 dark:bg-gray-800 transition-colors duration-300">
+        <!-- Sun Icon -->
+        <svg class="w-6 h-6 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="w-6 h-6 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen relative flex flex-col items-center justify-center overflow-hidden">
+        <!-- Background image slider -->
+        <div class="hero-slider absolute top-0 left-0 w-full h-full">
+            <div class="slide-image absolute w-full h-full">
+                <img src="./images/hero-bg.jpeg" alt="DJ Arafat slide 1" class="w-full h-full object-cover">
+            </div>
+            <div class="slide-image absolute w-full h-full">
+                <img src="./images/images.jpeg" alt="DJ Arafat slide 2" class="w-full h-full object-cover">
+            </div>
+            <div class="slide-image absolute w-full h-full">
+                <img src="./images/images(1).jpeg" alt="DJ Arafat slide 3" class="w-full h-full object-cover">
+            </div>
+            <div class="slide-image absolute w-full h-full">
+                <img src="./images/images(2).jpeg" alt="DJ Arafat slide 4" class="w-full h-full object-cover">
+            </div>
+            <div class="slide-image absolute w-full h-full">
+                <img src="./images/images(3).jpeg" alt="DJ Arafat slide 5" class="w-full h-full object-cover">
+            </div>
+        </div>
+        
+        <!-- Overlay gradient -->
+        <div class="absolute inset-0 bg-black/10 dark:bg-black/20 z-1"></div>
+        <div class="absolute inset-0 bg-gradient-radial z-2"></div>
+        <div class="hero-overlay absolute inset-0 z-3 bg-gradient-to-b from-transparent via-black/10 to-black/30"></div>
+        
+        <!-- Main content -->
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-6xl md:text-8xl font-dotgothic mb-8 glow-text text-white">DJ ARAFAT</h1>
+            
+            <!-- Slider -->
+            <div class="slider-container w-full max-w-3xl mx-auto">
+                <div class="slider-track relative h-16 overflow-hidden">
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Yorobo</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">3 500 Volts</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">5 500 Volts</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">8 500 Volts</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">10 500 Volts</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">12 5000 Volts</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">L'Apache</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Yôrô</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">El Kana</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Commandant Zabra</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Commandant Baracuda</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Commandant Por favor</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le kôrô hé Kôrô</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le 2 fois Kora man</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Sao Tao le dictateur</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Termistokle</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Influenmento</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Avé Cesare</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Beerusama</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Zeus d'Afrique</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Vieux Môgô</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Président de la Chine</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">Le Daïshi</div>
+                    <div class="slider-name absolute w-full text-center text-2xl md:text-4xl font-dotgothic glow-text opacity-0">le Daïshikan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual effects -->
+        <div class="energy-circles absolute inset-0 pointer-events-none z-20"></div>
+        <div class="lightning-effect absolute inset-0 pointer-events-none z-20"></div>
+    </section>
+
+    <!-- Bio Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-gray-100 dark:bg-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-12 text-center glow-text">L'Histoire d'une Légende</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg leading-relaxed">
+                        DJ Arafat, de son vrai nom Ange Didier Houon, est né le 26 janvier 1986 à Yopougon. 
+                        Artiste complet, il était chanteur, compositeur, parolier, danseur-chorégraphe, 
+                        producteur et arrangeur ivoirien.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Véritable icône du Coupé-Décalé, il a révolutionné la musique africaine avec son 
+                        style unique et son énergie inégalable. Sa carrière a été marquée par des succès 
+                        retentissants et une influence majeure sur la scène musicale africaine.
+                    </p>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-full overflow-hidden hover:scale-105 transition-transform duration-300">
+                        <img src="images/arafat.webp" 
+                             alt="DJ Arafat" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-16 text-center glow-text">Son Héritage</h2>
+            <div class="space-y-16">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 rounded-full bg-yellow-500 flex items-center justify-center text-3xl font-bold text-black hover:scale-110 transition-transform duration-300">1986</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-3xl font-dotgothic mb-4">Naissance à Yopougon</h3>
+                        <p class="text-xl">Ange Didier Houon voit le jour dans le quartier populaire de Yopougon à Abidjan.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 rounded-full bg-yellow-500 flex items-center justify-center text-3xl font-bold text-black hover:scale-110 transition-transform duration-300">2000s</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-3xl font-dotgothic mb-4">Début de Carrière</h3>
+                        <p class="text-xl">Il commence sa carrière musicale et révolutionne le Coupé-Décalé avec son style unique.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 rounded-full bg-yellow-500 flex items-center justify-center text-3xl font-bold text-black hover:scale-110 transition-transform duration-300">2019</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-3xl font-dotgothic mb-4">L'Adieu</h3>
+                        <p class="text-xl">Le 12 août 2019, DJ Arafat nous quitte suite à un accident de circulation à Abidjan, laissant derrière lui un héritage musical inestimable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-16 text-center glow-text">Albums Légendaires</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Album 1 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div class="aspect-square">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7" alt="Album Djessimidjeka" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-dotgothic mb-2 glow-text">Djessimidjeka</h3>
+                        <p class="text-gray-400">2008</p>
+                        <p class="mt-2">Premier album studio qui a marqué le début de sa légende.</p>
+                    </div>
+                </div>
+
+                <!-- Album 2 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div class="aspect-square">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7" alt="Album Confirmation" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-dotgothic mb-2 glow-text">Confirmation</h3>
+                        <p class="text-gray-400">2012</p>
+                        <p class="mt-2">L'album qui a confirmé son statut de roi du Coupé-Décalé.</p>
+                    </div>
+                </div>
+
+                <!-- Album 3 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div class="aspect-square">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7" alt="Album Renaissance" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-dotgothic mb-2 glow-text">Renaissance</h3>
+                        <p class="text-gray-400">2018</p>
+                        <p class="mt-2">Son dernier album studio, témoignage de son évolution artistique.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Influence Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-16 text-center glow-text">Son Influence</h2>
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="space-y-8">
+                    <div class="bg-black/50 p-8 rounded-lg backdrop-blur">
+                        <h3 class="text-3xl font-dotgothic mb-4 glow-text">Le Coupé-Décalé</h3>
+                        <p class="text-lg">
+                            DJ Arafat a révolutionné le genre musical du Coupé-Décalé, en y apportant une énergie nouvelle 
+                            et des innovations sonores uniques. Son style a influencé toute une génération d'artistes.
+                        </p>
+                    </div>
+                    <div class="bg-black/50 p-8 rounded-lg backdrop-blur">
+                        <h3 class="text-3xl font-dotgothic mb-4 glow-text">Danse et Chorégraphie</h3>
+                        <p class="text-lg">
+                            Ses mouvements de danse distinctifs ont créé des tendances dans toute l'Afrique. 
+                            Le "Kpangor", le "Gbonho" et bien d'autres pas sont devenus des références.
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-black/50 p-8 rounded-lg backdrop-blur">
+                        <h3 class="text-3xl font-dotgothic mb-4 glow-text">Style Vestimentaire</h3>
+                        <p class="text-lg">
+                            Son style vestimentaire unique a influencé la mode urbaine africaine. 
+                            Ses tenues extravagantes et ses accessoires sont devenus emblématiques.
+                        </p>
+                    </div>
+                    <div class="bg-black/50 p-8 rounded-lg backdrop-blur">
+                        <h3 class="text-3xl font-dotgothic mb-4 glow-text">Héritage Musical</h3>
+                        <p class="text-lg">
+                            Son impact sur la musique africaine continue d'inspirer les nouveaux artistes. 
+                            Ses innovations musicales ont ouvert la voie à de nouvelles formes d'expression.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Récompenses Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-16 text-center glow-text">Récompenses & Distinctions</h2>
+            
+            <div class="awards-carousel relative">
+                <!-- Award Slide 1 -->
+                <div class="award-slide">
+                    <div class="flex flex-col md:flex-row bg-gray-900/50 rounded-xl overflow-hidden">
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="text-2xl font-dotgothic mb-4 glow-text">Kora Music Awards 2012</h3>
+                            <ul class="space-y-2">
+                                <li>🏆 Meilleur artiste Africain</li>
+                                <li>🏆 Meilleur artiste masculin de l'Afrique de l'ouest</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="images/kora.jpeg" alt="Kora Music Awards" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Award Slide 2 -->
+                <div class="award-slide">
+                    <div class="flex flex-col md:flex-row bg-gray-900/50 rounded-xl overflow-hidden">
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="text-2xl font-dotgothic mb-4 glow-text">MTV Africa Music Awards 2015</h3>
+                            <ul class="space-y-2">
+                                <li>🏆 Meilleur artiste francophone</li>
+                                <li>🌟 Artiste africain le plus influent à l'international (Forbes & Trace Africa)</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="images/mtv.jpeg" alt="MTV Africa Music Awards" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Award Slide 3 -->
+                <div class="award-slide">
+                    <div class="flex flex-col md:flex-row bg-gray-900/50 rounded-xl overflow-hidden">
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="text-2xl font-dotgothic mb-4 glow-text">Awards du Coupé-décalé 2016</h3>
+                            <ul class="space-y-2">
+                                <li>🏆 Meilleur artiste de l'année</li>
+                                <li>🏆 Meilleur artiste masculin de l'année</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="images/awar.jpeg" alt="Awards du Coupé-décalé" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Award Slide 4 -->
+                <div class="award-slide">
+                    <div class="flex flex-col md:flex-row bg-gray-900/50 rounded-xl overflow-hidden">
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="text-2xl font-dotgothic mb-4 glow-text">Awards du Coupé-décalé 2017</h3>
+                            <ul class="space-y-2">
+                                <li>🏆 Meilleur artiste de l'année</li>
+                                <li>🎵 Prix Coup de cœur auditeurs RFI</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="images/arafat.webp" alt="Awards 2017" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Award Slide 5 -->
+                <div class="award-slide">
+                    <div class="flex flex-col md:flex-row bg-gray-900/50 rounded-xl overflow-hidden">
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="text-2xl font-dotgothic mb-4 glow-text">Distinctions 2019</h3>
+                            <ul class="space-y-2">
+                                <li>🎖️ Officier dans l'Ordre du Mérite Culturel ivoirien</li>
+                                <li>🏆 Meilleure personnalité musique (Life Choice Awards)</li>
+                                <li>🏆 Meilleur artiste francophone (AFRIMMA) - À titre posthume</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="images/offi.jpeg." alt="Mérite Culturel" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="flex justify-center mt-8 space-x-4">
+                <button class="prev-award bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 rounded-full transition-colors">Précédent</button>
+                <button class="next-award bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 rounded-full transition-colors">Suivant</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hits Section -->
+    <section class="min-h-screen py-20 px-4 md:px-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-dotgothic mb-16 text-center glow-text">Ses Plus Grands Hits</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Each song card will have a reveal animation -->
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Yorobo</h3>
+                    <p class="text-gray-400">Kpankaka · 2012</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Ventripotent</h3>
+                    <p class="text-gray-400">Renaissance · 2018</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Kpankaka</h3>
+                    <p class="text-gray-400">Kpankaka · 2012</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Djessimidjeka</h3>
+                    <p class="text-gray-400">Gladiator · 2010</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Dosabado</h3>
+                    <p class="text-gray-400">Renaissance · 2018</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Je veux réaliser</h3>
+                    <p class="text-gray-400">Yorogang · 2016</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Moto Moto</h3>
+                    <p class="text-gray-400">Moto Moto · 2019</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Gbobolor</h3>
+                    <p class="text-gray-400">Best Of DJ Arafat</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Enfant béni</h3>
+                    <p class="text-gray-400">Renaissance · 2018</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Kong</h3>
+                    <p class="text-gray-400">Kong</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Je gagne temps</h3>
+                    <p class="text-gray-400">Best Of DJ Arafat</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Atalaku</h3>
+                    <p class="text-gray-400">Faisons la fête · 2011</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Agbangnan</h3>
+                    <p class="text-gray-400">Best Of DJ Arafat</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Zropoto</h3>
+                    <p class="text-gray-400">Gladiator · 2010</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Kpangor</h3>
+                    <p class="text-gray-400">Coupé-décalé explosion, Vol. 4 · 2004</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Aurore Melodie</h3>
+                    <p class="text-gray-400">Single</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Hommage à Jonathan</h3>
+                    <p class="text-gray-400">Femmes · 2005</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Debordo</h3>
+                    <p class="text-gray-400">Ivoire bling bling, vol. 1 · 2015</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Frapper naboula</h3>
+                    <p class="text-gray-400">Yorogang, Vol. 1 · 2013</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">10 000 volts</h3>
+                    <p class="text-gray-400">Faisons la fête · 2011</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Gbinchin Pintin</h3>
+                    <p class="text-gray-400">Best Of DJ Arafat</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Jonathan</h3>
+                    <p class="text-gray-400">Coupé décalé explosion · 2004</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Zoropoto</h3>
+                    <p class="text-gray-400">Abidjan Gazoil, vol. 4 · 2010</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Lêbêdê</h3>
+                    <p class="text-gray-400">Gladiator · 2010</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Tapis vélo</h3>
+                    <p class="text-gray-400">Renaissance · 2018</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Abidjan Paris</h3>
+                    <p class="text-gray-400">Coupé-décalé: Explosion 2008 · 2008</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Chebeler</h3>
+                    <p class="text-gray-400">Chébéler · 2013</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Péter les plombs</h3>
+                    <p class="text-gray-400">Péter les plombs (Remix)</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Pandou Koule</h3>
+                    <p class="text-gray-400">Pandou Koule · 2018</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Le feux</h3>
+                    <p class="text-gray-400">Yorogang Vol. 2 · 2013</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Lékilé</h3>
+                    <p class="text-gray-400">Lékilé · 2019</p>
+                </div>
+
+                <div class="song-card bg-black/50 p-6 rounded-lg hover:bg-gray-900/50 transition-all duration-300 transform hover:scale-105">
+                    <h3 class="text-2xl font-dotgothic mb-2 glow-text">Faut chercher pour toi</h3>
+                    <p class="text-gray-400">Faut chercher pour toi · 2017</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 text-center bg-black border-t border-gray-800">
+        <p class="text-2xl font-dotgothic glow-text mb-4">La Légende Continue...</p>
+        <p class="text-sm text-gray-400">Réalisé par Kouakou Espérance Yannick</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
